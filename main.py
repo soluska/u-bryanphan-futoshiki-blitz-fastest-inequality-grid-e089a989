@@ -163,14 +163,16 @@ def run(data):
 
 
 def main():
-    inputs = sorted(glob("/input/*.in"))
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    inputs = sorted(glob(os.path.join(in_dir, "*.in")))
     if inputs:
         src = inputs[0]
         base = os.path.basename(src)[:-3]
         with open(src, "rb") as f:
             data = f.read().decode()
-        os.makedirs("/output", exist_ok=True)
-        with open(f"/output/{base}.out", "w") as f:
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, base + ".out"), "w") as f:
             f.write(run(data))
     else:
         sys.stdout.write(run(sys.stdin.read()))
